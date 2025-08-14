@@ -51,6 +51,65 @@
                 transform: rotate(0deg);
             }
         }
+        .accordion-button {
+            width: 100%;
+            text-align: left;
+            font-weight: 700;
+            padding: 1.5rem;
+            background-color: #f0f0f0;
+            border-radius: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .accordion-button:hover {
+            background-color: #e0e0e0;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 1.5rem;
+            background-color: #ffffff;
+        }
+        .accordion-content.open {
+            max-height: 10000px;
+            padding: 1.5rem;
+        }
+        .accordion-arrow {
+            transition: transform 0.3s;
+        }
+        .accordion-button.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            height: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .progress-bar {
+            background-color: #0a9396;
+            height: 100%;
+            border-radius: 9999px;
+            text-align: center;
+            color: white;
+            font-size: 0.875rem;
+            line-height: 1.5rem;
+            transition: width 0.4s ease-in-out;
+        }
+        .progress-bar-cdo {
+            background-color: #ca6702;
+        }
     </style>
 </head>
 <body class="bg-[#001219] text-gray-800">
@@ -130,6 +189,443 @@
                             <li>Inclut les 5 blocs de la SD.</li>
                             <li>Ajoute un 6ème bloc de spécialisation avancée.</li>
                             <li>Pour ceux qui visent une transformation globale de l'entreprise.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="relevance" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Ton outil d'analyse personnalisée</h2>
+                <p class="text-center text-lg mb-4">Coche les points du programme qui t'intéressent. Le pourcentage ci-dessous t'indiquera la pertinence de chaque formation pour ton projet.</p>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#0a9396]">Pertinence MBA Stratégie Digitale</h3>
+                        <div class="progress-bar-container">
+                            <div id="sd-progress-bar" class="progress-bar" style="width:0%;">0%</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-[#ca6702]">Pertinence MBA Chief Digital Officer</h3>
+                        <div class="progress-bar-container">
+                            <div id="cdo-progress-bar" class="progress-bar progress-bar-cdo" style="width:0%;">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="programmes-complets" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Les Programmes Complets</h2>
+                <p class="text-center text-lg mb-8">Pour t'aider à y voir plus clair, voici le détail de chaque formation. Tu peux ouvrir et fermer chaque section pour explorer les cours de chaque programme.</p>
+
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion('sd')">
+                        <span>MBA Stratégie Digitale (SD) - Programme Complet</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div id="sd-content" class="accordion-content">
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2">Stratégie digitale</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animer un processus de problématisation et d’idéation à partir d'une analyse des besoins clients</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Analyser les besoins de clients internes/externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La place de la stratégie digitale dans la stratégie globale de l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'environnement technologique et son impact sur l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La culture et les valeurs de l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les études de marché</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La notion de concurrence et diversité concurrentielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le benchmark digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le recueil et l'analyse des besoins</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Identifier et comprendre le client et sa demande</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le brief digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Elaborer un dispositif de veille scientifique, technique, technologique, réglementaire, sectorielle et concurrentielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La démarche de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La veille technologique : sources, référents, outils et bonnes pratiques</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La veille concurrentielle et sectorielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les autres types de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les matrices de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'évaluation de la fiabilité du dispositif de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Interpréter et articuler une problématique en matière de projet d’innovation et/ou de transformation à un commanditaire</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La problématique d'innovation ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Orienter le projet d'innovation sur le client final</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Identifier et analyser l’ensemble des risques pour la réussite du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Analyse des contraintes dans la mise en oeuvre d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Analyse des risques d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Analyse de l'impact d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animer un processus créatif de production, développement et communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Apprendre à générer des idées</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Design Thinking : Définir la problématique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Design Thinking : La phase d’idéation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Design Thinking : La phase de prototypage de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Design Thinking : La phase de test de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Design Thinking : La phase de d'itération</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animer un atelier de brainstorming</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Préparer et présenter un dossier de conception</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Evaluer l’adéquation des pistes créatives aux besoins des utilisateurs finaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La complémentarité études qualitatives / études quantitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les études qualitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La mise en oeuvre d'études qualitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les types d'études quantitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La réalisation d'une enquête</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les méthodes d'échantillonnage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les études à l'épreuve du numérique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Concevoir un projet de transformation et/ou d’innovation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Elaborer la proposition de valeur d’un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les fondamentaux d'une proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les objectifs d'une proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Construire et communiquer sa proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Définir l’organisation, les étapes et les besoins en ressources d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La planification d'un projet web</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le rôle de la note de cadrage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La rédaction d'un cahier des charges</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les différents acteurs du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Identifier et sélectionner les prestataires et les fournisseurs adaptés aux besoins du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La construction d'un tableau de bord opérationnel</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Définir le modèle économique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le budget digital et les décisions d’investissement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Calculer la rentabilité d’un projet digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'Executive Summary d'un projet d'innovation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Définir le business plan d'un projet de transformation et/ou d’innovation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La préparation et la structuration du business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La faisabilité économique et financière du business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Quels chiffres dans un business plan ?</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Défendre la solution sélectionnée/le projet de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Présenter son Business Plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Soutenir son business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La présentation écrite d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Des présentations de résultats impactantes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Concevoir et mettre en œuvre une stratégie de communication interne/externe</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Identifier les cibles de communication internes / externes et les utilisateurs finaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Identifier ses cibles</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les objectifs de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les cibles en fonction des différents réseaux sociaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La création des personas</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Concevoir et déployer une stratégie de communication à destination de cibles internes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La stratégie de communication : le positionnement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La stratégie de communication : Les objectifs</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La stratégie de communication : Les cibles</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La stratégie de communication : L'axe créatif</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le projet de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Fixer des objectifs SMART</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils de mesure de l'efficacité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La place de la conduite du changement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Elaborer une stratégie de communication à destination de cibles externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le positionnement de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le rôle du plan de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les composantes du plan de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La définition des médias cible</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La budgétisation et le calendrier des actions</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Réaliser une campagne de communication créative</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les messages clés dans le cadre d'une communication efficace</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Structurer son message</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Production d'un message</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le storytelling</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les moyens et supports de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les support audio-visuels</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le multicanal et le mix marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils de mesure de l'efficacité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Produire un contenu différenciant</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La rédaction de la charte et de la ligne éditoriale</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils du content marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animation du plan d’action marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Produire du contenu avec l'IA générative</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Piloter un projet d’innovation et/ou de transformation jusqu'à la phase de rendu final</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Réaliser le prototypage des différentes pistes créatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La phase d’idéation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le prototypage de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La réalisation de maquettes avec des prototypes UX</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Introduction au parcours interactif et au prototypage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Observer les utilisateurs durant la phase test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Test utilisateur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Evaluation quantitative de la solution proposée</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Evaluation qualitative de la solution proposée</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Recueillir des informations sur les comportements utilisateurs</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Élaborer les fiches d'observation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Construire les rapports de test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Concevoir et réaliser une solution d'un projet d’innovation et/ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La démarche qualité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La mesure de la qualité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les tests qualité selon la nature des livrables</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Normes et réglementations</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Low tech</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Présentation d'une maquette de solution d'innovation ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Piloter des revues de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La revue de projet dans le cycle de vie d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les participants à la revue de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animer des réunions structurées</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils d'une revue de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Évaluer l'atteinte des objectifs du projet d’innovation et/ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le cahier des charges des livrables</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Eléments et critères de mesure de l'expérience client</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le management de la qualité des projets</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Piloter une démarche d’amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le suivi des indicateurs qualité et amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Organiser une gouvernance dans le cadre d'une démarche d'amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Méthodologie pour piloter un projet digital : une démarche itérative</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Emettre des recommandations pour les futurs projets</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Manager une équipe projet, une direction technique et/ou une équipe transverse</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Sélectionner les membres de l’équipe projet (internes et externes)</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Recruter les compétences opérationnelles nécessaires à l'équipe projet digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les compétences et talents</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Typologie des organismes de prestataires</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'utilité du suivi de la performance</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La performance et l'évaluation de de la prestation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Evaluer l’adéquation entre les profils des collaborateurs de l’équipe projet et le besoin en compétences</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Cartographier les compétences nécessaires au projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les compétences comportementales ou softskills</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La maîtrise des processus</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les relations d'équipes face aux tâches</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'amélioration du travail en équipe</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La communication avec l'équipe projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Traiter les dysfonctionnements du travail en équipe</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Diriger une équipe projet composée d'intervenants internes et externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Communiquer sur son projet pour développer l’adhésion</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le business model canvas</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La présentation écrite d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La politique d'inclusion en entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La lutte contre la discrimination</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Spécialisation Brand : Concevoir et mettre en œuvre de la stratégie de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Elaborer et déployer une stratégie de brand content</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Une introduction à la stratégie de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les étapes de la stratégie de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les KPI dans la stratégie de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le développement d'une stratégie de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les étapes de la stratégie de création de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Réussir sa stratégie de création de contenu</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>L'orientation artistique et le brief créatif</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Introduction à la production de contenus digitaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La création de contenu digital en adéquation avec sa cible</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le brand content</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le brand content et le storytelling digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le contenu de marque</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Promouvoir un site internet, une application mobile ou une web app</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les sites internet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le référencement des sites Web</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les nouvelles techniques du SEO</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>UX/UI Design</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les coûts de promotion</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Introduction aux social ads (publicité sur les réseaux sociaux)</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les différentes formes de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les moyens et supports de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les support audio-visuels</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Le multicanal et le mix marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils de mesure de l'efficacité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Produire un contenu différenciant</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>La rédaction de la charte et de la ligne éditoriale</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Les outils du content marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Animation du plan d’action marketing</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="sd-checkbox"><span>Produire du contenu avec l'IA générative</span></label></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-button" onclick="toggleAccordion('cdo')">
+                        <span>MBA Chief Digital Officer (CDO) - Programme Complet</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div id="cdo-content" class="accordion-content">
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">B1 : Animer un processus de problématisation et d’idéation à partir d'une analyse des besoins clients</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Analyser les besoins de clients internes/externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La place de la stratégie digitale dans la stratégie globale de l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'environnement technologique et son impact sur l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La culture et les valeurs de l'entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les études de marché</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La notion de concurrence et diversité concurrentielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le benchmark digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le recueil et l'analyse des besoins</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Identifier et comprendre le client et sa demande</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le brief digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Elaborer un dispositif de veille scientifique, technique, technologique, réglementaire, sectorielle et concurrentielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La démarche de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La veille technologique : sources, référents, outils et bonnes pratiques</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La veille concurrentielle et sectorielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les autres types de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les matrices de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'évaluation de la fiabilité du dispositif de veille</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Interpréter et articuler une problématique en matière de projet d’innovation et/ou de transformation à un commanditaire</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La problématique d'innovation ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Orienter le projet d'innovation sur le client final</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Identifier et analyser l’ensemble des risques pour la réussite du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Analyse des contraintes dans la mise en oeuvre d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Analyse des risques d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Analyse de l'impact d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Animer un processus créatif de production, développement et communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Apprendre à générer des idées</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Design Thinking : Définir la problématique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Design Thinking : La phase d’idéation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Design Thinking : La phase de prototypage de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Design Thinking : La phase de test de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Design Thinking : La phase de d'itération</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Animer un atelier de brainstorming</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Préparer et présenter un dossier de conception</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Evaluer l’adéquation des pistes créatives aux besoins des utilisateurs finaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La complémentarité études qualitatives / études quantitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les études qualitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La mise en oeuvre d'études qualitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les types d'études quantitatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La réalisation d'une enquête</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les méthodes d'échantillonnage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les études à l'épreuve du numérique</span></label></li>
+                        </ul>
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">B2 : Concevoir un projet de transformation et/ou d’innovation</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Elaborer la proposition de valeur d’un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les fondamentaux d'une proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les objectifs d'une proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Construire et communiquer sa proposition de valeur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir l’organisation, les étapes et les besoins en ressources d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La planification d'un projet web</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le rôle de la note de cadrage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La rédaction d'un cahier des charges</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les différents acteurs du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Identifier et sélectionner les prestataires et les fournisseurs adaptés aux besoins du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La construction d'un tableau de bord opérationnel</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir le modèle économique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le budget digital et les décisions d’investissement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Calculer la rentabilité d’un projet digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'Executive Summary d'un projet d'innovation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir le business plan d'un projet de transformation et/ou d’innovation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La préparation et la structuration du business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La faisabilité économique et financière du business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Quels chiffres dans un business plan ?</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Défendre la solution sélectionnée/le projet de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Présenter son Business Plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Soutenir son business plan</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La présentation écrite d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Des présentations de résultats impactantes</span></label></li>
+                        </ul>
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">B3 : Concevoir et mettre en œuvre une stratégie de communication interne/externe</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Identifier les cibles de communication internes / externes et les utilisateurs finaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Identifier ses cibles</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les objectifs de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les cibles en fonction des différents réseaux sociaux</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La création des personas</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Concevoir et déployer une stratégie de communication à destination de cibles internes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La stratégie de communication : le positionnement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La stratégie de communication : Les objectifs</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La stratégie de communication : Les cibles</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La stratégie de communication : L'axe créatif</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le projet de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Fixer des objectifs SMART</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les outils de mesure de l'efficacité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La place de la conduite du changement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Elaborer une stratégie de communication à destination de cibles externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le positionnement de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le rôle du plan de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les composantes du plan de communication</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La définition des médias cible</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La budgétisation et le calendrier des actions</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Réaliser une campagne de communication créative</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les messages clés dans le cadre d'une communication efficace</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Structurer son message</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Production d'un message</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le storytelling</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les moyens et supports de communication</span></label></li>
+                        </ul>
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">B4 : Piloter un projet d’innovation et/ou de transformation jusqu'à la phase de rendu final</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Réaliser le prototypage des différentes pistes créatives</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La phase d’idéation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le prototypage de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La réalisation de maquettes avec des prototypes UX</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Introduction au parcours interactif et au prototypage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Observer les utilisateurs durant la phase test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Test utilisateur</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Evaluation quantitative de la solution proposée</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Evaluation qualitative de la solution proposée</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Recueillir des informations sur les comportements utilisateurs</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Élaborer les fiches d'observation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Construire les rapports de test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Concevoir et réaliser une solution d'un projet d’innovation et/ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La démarche qualité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La mesure de la qualité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les tests qualité selon la nature des livrables</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Normes et réglementations</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Low tech</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Présentation d'une maquette de solution d'innovation ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Piloter des revues de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La revue de projet dans le cycle de vie d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les participants à la revue de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Animer des réunions structurées</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les outils d'une revue de projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Évaluer l'atteinte des objectifs du projet d’innovation et/ou de transformation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le cahier des charges des livrables</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Eléments et critères de mesure de l'expérience client</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le management de la qualité des projets</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Piloter une démarche d’amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le suivi des indicateurs qualité et amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Organiser une gouvernance dans le cadre d'une démarche d'amélioration continue</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Méthodologie pour piloter un projet digital : une démarche itérative</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Emettre des recommandations pour les futurs projets</span></label></li>
+                        </ul>
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">B5 : Manager une équipe projet, une direction technique et/ou une équipe transverse</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Sélectionner les membres de l’équipe projet (internes et externes)</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Recruter les compétences opérationnelles nécessaires à l'équipe projet digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les compétences et talents</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Typologie des organismes de prestataires</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'utilité du suivi de la performance</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La performance et l'évaluation de de la prestation</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Evaluer l’adéquation entre les profils des collaborateurs de l’équipe projet et le besoin en compétences</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Cartographier les compétences nécessaires au projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les compétences comportementales ou softskills</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La maîtrise des processus</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les relations d'équipes face aux tâches</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'amélioration du travail en équipe</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La communication avec l'équipe projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Traiter les dysfonctionnements du travail en équipe</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Diriger une équipe projet composée d'intervenants internes et externes</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Communiquer sur son projet pour développer l’adhésion</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le business model canvas</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La présentation écrite d'un projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La politique d'inclusion en entreprise</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La lutte contre la discrimination</span></label></li>
+                        </ul>
+                        <h3 class="text-xl font-bold text-[#005f73] mb-2 mt-4">Spécialisation CDO : Garantir la performance d’un projet de transformation et/ou d’innovation en matière de technique et/ou technologie</h3>
+                        <ul class="list-none space-y-1">
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Piloter un projet de transformation et/ou d’innovation en matière de technique et/ou technologie</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les spécificités du projet digital</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le recueil de l'analyse des besoins</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir la solution et le projet cibles</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir les objectifs et faire valider l’opportunité du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le choix technologique de la solution</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le cahier des charges technique : détailler la mise en œuvre</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le cahier des charges technique : du besoin à la solution technique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La construction du planning</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les principaux acteurs d’un projet digital : la maîtrise d’oeuvre</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les principaux acteurs d’un projet digital : la maîtrise d’ouvrage</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Etablir la gouvernance du projet, définir les rôles et les responsabilités</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Définir l’architecture technique adaptée au projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Introduction aux architectures multicouches</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les design patterns</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les frameworks et ORM</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les microservices et architecture distribuée</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'éco-conception dans l'architecture logicielle</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>L'offre de service d'un fournisseur de services Cloud</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les solutions SaaS et leurs implications architecturales</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les principes de sécurité en architecture</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La réalisation de l'étude de faisabilité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le cahier des charges technique : description fonctionnelle et technique</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Le cahier des charges techniques : budget, délais et suivi</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Rédiger un dossier technique d'architecture</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Tester sa solution digitale</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La démarche qualité en développement</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La démarche DevOps</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La mise en place de l'intégration continue (CI)</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La mise en place de la livraison ou déploiement continu (CD)</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les enjeux des plans de test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Élaborer un scénario de test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Mettre en place un environnement de test</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Les outils et les stratégies des tests de sécurité</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Planifier efficacement les tests</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Valider les résultats des tests</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Automatiser les tests en DevOps</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Emettre des préconisations quant à la résolution de problèmes techniques</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La résolution d'une situation critique pour la survie du projet</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>Réaliser une analyse causale à l’aide d’entretiens et d’enquêtes terrain</span></label></li>
+                            <li><label class="flex items-center space-x-2"><input type="checkbox" class="cdo-checkbox"><span>La conception de la solution grâce au Design Thinking</span></label></li>
                         </ul>
                     </div>
                 </div>
@@ -255,7 +751,47 @@
                 }
             }
         });
-    </script>
 
+        function updateProgress() {
+            const sdCheckboxes = document.querySelectorAll('.sd-checkbox');
+            const cdoCheckboxes = document.querySelectorAll('.cdo-checkbox');
+            
+            const sdTotal = sdCheckboxes.length;
+            const cdoTotal = cdoCheckboxes.length;
+
+            const sdChecked = Array.from(sdCheckboxes).filter(cb => cb.checked).length;
+            const cdoChecked = Array.from(cdoCheckboxes).filter(cb => cb.checked).length;
+
+            const sdProgress = sdTotal > 0 ? Math.round((sdChecked / sdTotal) * 100) : 0;
+            const cdoProgress = cdoTotal > 0 ? Math.round((cdoChecked / cdoTotal) * 100) : 0;
+
+            const sdProgressBar = document.getElementById('sd-progress-bar');
+            const cdoProgressBar = document.getElementById('cdo-progress-bar');
+
+            sdProgressBar.style.width = sdProgress + '%';
+            sdProgressBar.textContent = sdProgress + '%';
+            
+            cdoProgressBar.style.width = cdoProgress + '%';
+            cdoProgressBar.textContent = cdoProgress + '%';
+        }
+
+        document.addEventListener('change', (event) => {
+            if (event.target.classList.contains('sd-checkbox') || event.target.classList.contains('cdo-checkbox')) {
+                updateProgress();
+            }
+        });
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id + '-content');
+            const button = document.querySelector(`[onclick="toggleAccordion('${id}')"]`);
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                button.classList.remove('active');
+            } else {
+                content.classList.add('open');
+                button.classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
