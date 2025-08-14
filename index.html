@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie : Le MBA Stratégie Digitale de Studi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: #005f73;
+            background-color: #e0f2f1;
+            border: 2px solid #94d2bd;
+            min-height: 80px;
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            color: #0a9396;
+            margin: 0 0.5rem;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flowchart-arrow {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#001219] text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-white">Le MBA Stratégie Digitale de Studi</h1>
+            <p class="text-xl text-[#94d2bd] mt-2">Une analyse pour vous aider à décider, Stéphanie.</p>
+        </header>
+
+        <main class="space-y-12">
+
+            <section id="profil" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-4 text-center">Votre Projet : De la Création à la Stratégie</h2>
+                <p class="text-center text-lg mb-8">Avec un parcours en Animation 3D et un BTS Communication, vous cherchez à compléter vos compétences pour piloter des projets digitaux de A à Z. Ce MBA vise précisément cet objectif.</p>
+                <div class="text-center bg-[#e9d8a6] p-6 rounded-lg">
+                    <div class="text-6xl font-black text-[#ca6702]">BAC+5</div>
+                    <div class="text-2xl font-bold text-[#ae2012] mt-2">Titre RNCP Niveau 7</div>
+                    <p class="text-[#ca6702] mt-1">Une certification reconnue par l'État qui valide votre expertise.</p>
+                </div>
+            </section>
+            
+            <section id="debouches" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Au-delà du Chargé de Com' : Vos Futurs Métiers</h2>
+                <p class="text-center text-lg mb-8">Cette formation vous positionne comme une experte capable de définir une vision stratégique. L'objectif n'est pas seulement d'exécuter, mais de piloter.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="flowchart-step"><strong>Votre Profil Actuel</strong><br>Animation 3D & Communication</div>
+                    <div class="flowchart-arrow text-center">➔</div>
+                    <div class="flowchart-step bg-[#94d2bd] text-white border-[#0a9396]"><strong>MBA Stratégie Digitale</strong><br>Acquisition de compétences en pilotage</div>
+                </div>
+                <div class="text-center text-4xl my-4 text-[#0a9396]">▼</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                    <div class="bg-gray-100 p-4 rounded-lg"><span class="text-2xl mr-2">🎯</span>Consultant SEO</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><span class="text-2xl mr-2">🚀</span>Social Media Manager</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><span class="text-2xl mr-2">📈</span>Chef de Projet Digital</div>
+                </div>
+            </section>
+
+            <section id="programme" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Un Programme Ancré dans le Réel</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-2">Pédagogie par Projets</h3>
+                        <p class="text-center mb-4">La majorité de votre apprentissage se fera via des études de cas concrètes, vous forçant à vous projeter dans des rôles professionnels.</p>
+                        <div class="chart-container">
+                            <canvas id="pedagogieChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-2">Compétences d'Avenir</h3>
+                        <p class="text-center mb-4">Le programme équilibre les fondamentaux avec les technologies de pointe, y compris l'Intelligence Artificielle.</p>
+                        <div class="chart-container">
+                            <canvas id="competencesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="structure" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Quelle Version Choisir ?</h2>
+                <p class="text-center text-lg mb-8">La formation que je vous ai suggérée est la "Stratégie Digitale (SD)". Elle est ciblée et parfaitement adaptée à un profil communication. Il existe une option plus complète si vous souhaitez aller plus loin.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="border-4 border-[#0a9396] p-6 rounded-lg bg-teal-50">
+                        <h3 class="text-2xl font-bold text-[#005f73]">MBA Stratégie Digitale (SD)</h3>
+                        <p class="font-bold text-[#0a9396] my-2">Votre Point de Départ Recommandé</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>5 blocs de compétences fondamentales.</li>
+                            <li>Idéal pour compléter un cursus communication.</li>
+                            <li>Focalisé sur la conception et le pilotage de stratégies.</li>
+                        </ul>
+                    </div>
+                    <div class="border-2 border-dashed border-gray-400 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold text-gray-700">Option : MBA Chief Digital Officer (CDO)</h3>
+                        <p class="font-bold text-gray-500 my-2">Pour une Vision à 360°</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-600">
+                            <li>Inclut les 5 blocs de la SD.</li>
+                            <li>Ajoute un 6ème bloc de spécialisation avancée.</li>
+                            <li>Pour ceux qui visent une transformation globale de l'entreprise.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conseils" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#005f73] mb-6 text-center">Les Clés de Votre Réussite</h2>
+                <p class="text-center text-lg mb-8">Au-delà du programme, votre succès dépendra de votre approche. Voici quelques conseils basés sur mon expérience.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="text-center p-4">
+                        <div class="text-5xl mb-3">💪</div>
+                        <h3 class="text-xl font-bold">Investissement Personnel</h3>
+                        <p>La formation est exigeante. Votre implication active est la clé pour en tirer le maximum de bénéfices.</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="text-5xl mb-3">🤝</div>
+                        <h3 class="text-xl font-bold">Approche Commerciale</h3>
+                        <p>Ne vous laissez pas déstabiliser par un discours trop commercial. Restez centrée sur votre objectif.</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="text-5xl mb-3">💰</div>
+                        <h3 class="text-xl font-bold">Négociez le Prix</h3>
+                        <p>N'hésitez pas à discuter les conditions financières pour qu'elles correspondent à votre budget. C'est une pratique courante.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 text-white">
+            <p>J'espère que cette vue d'ensemble vous éclaire. La décision vous appartient, mais ce MBA semble être un excellent tremplin pour votre carrière.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function wrapLabel(str) {
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            const maxLength = 16;
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const pedagogieCtx = document.getElementById('pedagogieChart').getContext('2d');
+        new Chart(pedagogieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Études de Cas', 'Cours Théoriques', 'Projets Personnels'],
+                datasets: [{
+                    label: 'Répartition Pédagogique',
+                    data: [65, 25, 10],
+                    backgroundColor: ['#0a9396', '#94d2bd', '#e9d8a6'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#005f73' }
+                    },
+                    tooltip: {
+                        callbacks: { title: tooltipTitleCallback }
+                    }
+                }
+            }
+        });
+
+        const competencesCtx = document.getElementById('competencesChart').getContext('2d');
+        new Chart(competencesCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('Veille Technologique'), wrapLabel('IA Générative'), wrapLabel('Design Thinking'), wrapLabel('Gestion de Projet Digital')],
+                datasets: [{
+                    label: 'Focus sur les Compétences Modernes',
+                    data: [85, 90, 80, 95],
+                    backgroundColor: ['#ee9b00', '#ca6702', '#bb3e03', '#ae2012'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { color: '#005f73' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#005f73' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: { title: tooltipTitleCallback }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
